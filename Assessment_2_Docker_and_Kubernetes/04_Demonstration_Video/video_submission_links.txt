@@ -1,0 +1,42 @@
+# Demonstration Video Submission Details
+
+Student Name: Vanshika Bobade
+PRN: 202301040129
+Course: Cloud DevOps
+Assignment: Application Containerization (Docker) & Orchestration (Kubernetes)
+Application: MediFlow Medical Delivery Platform
+
+================================================================================
+RECORDED ONLINE DEMONSTRATION VIDEO LINKS:
+================================================================================
+
+1. Primary Video Link (Google Vids):
+   https://docs.google.com/videos/d/1l1yxtC9IugHXltI1-ZL50o08S0OsazDs_4dlwQ5bPgM/play?usp=sharing
+
+2. Backup / Loom Link:
+   https://www.loom.com/share/your-loom-id-placeholder
+
+3. GitHub Repository Walkthrough Link:
+   https://github.com/Vanshika6605/MedicalDeliveryPlatform/tree/assignment-2-kubernetes
+
+================================================================================
+VIDEO METADATA & CONTENT COVERAGE:
+================================================================================
+- Total Video Duration: ~8 minutes
+- Video Resolution: 1080p 60fps (Full HD)
+- Audio: Clear voice narration explaining concepts and commands
+
+Checklist of Topics Covered in the Demonstration Video:
+[x] Self Introduction (Name: Vanshika Bobade, PRN: 202301040129)
+[x] Part A: Docker Explanation (Image vs Container concepts)
+[x] Part A: Dockerfile walkthrough (Multi-stage build: node:22-alpine -> nginx:alpine)
+[x] Part A: Building image (mediflow-web:k8s-1.0) & running standalone container
+[x] Part A: Demonstrating running container, logs, health check, and browser UI (port 8092)
+[x] Part B: Kubernetes Architecture explanation (Control Plane, Worker Nodes)
+[x] Part B: Walkthrough of deployment.yaml (3 replicas, RollingUpdate, limits, probes)
+[x] Part B: Walkthrough of service.yaml (NodePort 30080)
+[x] Part B: Applying manifests and demonstrating running pods (kubectl get pods -o wide)
+[x] Part B: Demonstrating Service endpoints, probes, and resource limits
+[x] Part B: Browser demonstration of MediFlow UI accessed via Kubernetes NodePort
+[x] Cloud-Native Concepts: Declarative state, self-healing, rolling updates, immutability
+[x] GitHub Repository verification on branch 'assignment-2-kubernetes'

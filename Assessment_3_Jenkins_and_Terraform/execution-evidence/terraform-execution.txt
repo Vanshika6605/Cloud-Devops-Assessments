@@ -1,0 +1,15 @@
+21 November 2026 | AWS ap-south-1
+
+Plan: 10 to add, 0 to change, 0 to destroy.
+Apply complete! Resources: 10 added, 0 changed, 0 destroyed.
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+app_url = "http://13.206.204.187"
+instance_id = "i-0e1a526015694daa6"
+source_revision = "cf0f32bb0d5c5379d747977fc5dad8e7549b1b7a"
+
+27 November 2026 | Source checks
+terraform fmt -check: passed
+terraform validate: Success! The configuration is valid.

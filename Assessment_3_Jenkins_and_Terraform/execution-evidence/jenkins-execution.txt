@@ -1,0 +1,16 @@
+Checking out Revision b69214c3b44e29ff9567c2db45ec88e36398d709 (refs/remotes/origin/activity-3-mediflow)
+added 207 packages in 41s
+added 228 packages in 57s
+# tests 5
+# pass 5
+# fail 0
+✓ built in 1.64s
+Archiving artifacts
+[Pipeline] { (Deploy to Staging)
+Deploying revision b69214c3b44e to http://127.0.0.1:8096
+#28 24.68 added 202 packages in 24s
+Container mediflow-a3-ci-db-1 Healthy
+Container mediflow-a3-ci-api-1 Healthy
+Container mediflow-a3-ci-web-1 Healthy
+Staging health: HTTP 200 {"status":"ok","db":"postgresql"}
+Finished: SUCCESS

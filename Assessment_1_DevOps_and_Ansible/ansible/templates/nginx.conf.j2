@@ -1,0 +1,16 @@
+server {
+    listen {{ http_port | default(80) }};
+    server_name {{ server_name | default('localhost') }};
+
+    root {{ web_root | default('/var/www/mediflow') }};
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /api/health {
+        default_type application/json;
+        return 200 '{"status":"ok","service":"mediflow-web","managed_by":"ansible"}';
+    }
+}

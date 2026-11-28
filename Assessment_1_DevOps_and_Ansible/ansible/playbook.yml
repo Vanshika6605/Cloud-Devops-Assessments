@@ -1,0 +1,104 @@
+---
+- name: Configure and Deploy MediFlow Web & Application Environment
+  hosts: webservers
+  become: true
+  vars:
+    app_name: mediflow
+    app_user: mediflow
+    web_root: /var/www/mediflow
+    config_dir: /etc/mediflow
+
+  tasks:
+    - name: Update apt package cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install required system packages (Nginx, curl, git)
+      ansible.builtin.apt:
+        name:
+          - nginx
+          - curl
+          - git
+        state: present
+
+    - name: Create dedicated mediflow service user
+      ansible.builtin.user:
+        name: "{{ app_user }}"
+        system: true
+        shell: /usr/sbin/nologin
+        create_home: false
+
+    - name: Ensure application and web directories exist
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: "{{ app_user }}"
+        group: www-data
+        mode: "0755"
+      loop:
+        - "{{ web_root }}"
+        - "{{ config_dir }}"
+
+    - name: Deploy MediFlow landing page
+      ansible.builtin.copy:
+        dest: "{{ web_root }}/index.html"
+        owner: "{{ app_user }}"
+        group: www-data
+        mode: "0644"
+        content: |
+          <!DOCTYPE html>
+          <html lang="en">
+          <head><meta charset="UTF-8"><title>MediFlow - Configured by Ansible</title></head>
+          <body style="font-family:Segoe UI,sans-serif;padding:40px;background:#f8fafc;">
+            <h1>MediFlow Medical Delivery Platform</h1>
+            <p>Node provisioned and configured automatically via <strong>Ansible Playbook</strong>.</p>
+          </body>
+          </html>
+
+    - name: Write environment configuration file
+      ansible.builtin.copy:
+        dest: "{{ config_dir }}/mediflow.env"
+        owner: "{{ app_user }}"
+        group: root
+        mode: "0640"
+        content: |
+          NODE_ENV={{ app_env | default('production') }}
+          PORT=5000
+          APP_NAME={{ app_name }}
+
+    - name: Deploy Nginx reverse proxy configuration from Jinja2 template
+      ansible.builtin.template:
+        src: templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/mediflow
+        mode: "0644"
+      notify: Restart Nginx
+
+    - name: Enable MediFlow Nginx site symlink
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/mediflow
+        dest: /etc/nginx/sites-enabled/default
+        state: link
+      notify: Restart Nginx
+
+    - name: Ensure Nginx service is started
+      ansible.builtin.service:
+        name: nginx
+        state: started
+
+    - name: Verify MediFlow HTTP health endpoint
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ http_port | default(80) }}/api/health"
+        return_content: true
+        status_code: 200
+      register: health_result
+
+    - name: Display health check output
+      ansible.builtin.debug:
+        var: health_result.json
+
+  handlers:
+    - name: Restart Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: restarted

@@ -1,0 +1,18 @@
+Jenkins CI/CD + Terraform Mini Project
+Vanshika Bobade | PRN 202301040129
+
+Repository branch
+https://github.com/Vanshika6605/MedicalDeliveryPlatform/tree/activity-3-mediflow
+Jenkinsfile at the verified commit
+https://github.com/Vanshika6605/MedicalDeliveryPlatform/blob/b69214c3b44e29ff9567c2db45ec88e36398d709/Jenkinsfile
+
+Recorded online demonstration
+https://docs.google.com/videos/d/1lKiBokOI-DR5rvtLEYwV81z8hxEt1CC4XiDuYBd6Tsg/play?usp=sharing
+
+Verified Jenkins run
+Build #4, commit b69214c. Checkout, dependency installation, five tests, Vite build,
+and Docker Compose staging deployment succeeded. API health returned HTTP 200.
+
+Terraform evidence
+AWS provisioning on 21 November 2026 used commit cf0f32b. The Terraform configuration
+is identical at both revisions. The package contains the configuration, screenshots, and selected log output.
